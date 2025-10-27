@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SlavkoKernel META Hybrid</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            animation: {
+              'fade-in-fast': 'fadeIn 0.2s ease-out forwards',
+              'fade-in-slow': 'fadeIn 0.4s ease-out forwards',
+              'tooltip-fade-in': 'tooltipFadeIn 0.2s ease-out forwards',
+              'icon-enter': 'iconEnter 0.4s ease-out forwards',
+              'shimmer': 'shimmer 1.5s linear infinite',
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'pulse-scale': 'pulse-scale 1.5s ease-in-out infinite',
+            },
+            keyframes: {
+              fadeIn: {
+                'from': { opacity: '0' },
+                'to': { opacity: '1' },
+              },
+              tooltipFadeIn: {
+                'from': { opacity: '0', transform: 'translateY(5px)' },
+                'to': { opacity: '1', transform: 'translateY(0)' },
+              },
+              iconEnter: {
+                'from': { transform: 'scale(0) rotate(-180deg)', opacity: '0' },
+                'to': { transform: 'scale(1) rotate(0)', opacity: '1' },
+              },
+              shimmer: {
+                'from': { transform: 'translateX(-100%)' },
+                'to': { transform: 'translateX(100%)' },
+              },
+              glow: {
+                '0%, 100%': { boxShadow: '0 0 10px rgba(127, 90, 240, 0.1), 0 0 20px rgba(127, 90, 240, 0.1)' },
+                '50%': { boxShadow: '0 0 20px rgba(127, 90, 240, 0.3), 0 0 30px rgba(127, 90, 240, 0.2)' },
+              },
+              nebula: {
+                '0%': { backgroundPosition: '0% 50%' },
+                '50%': { backgroundPosition: '100% 50%' },
+                '100%': { backgroundPosition: '0% 50%' },
+              },
+              'pulse-scale': {
+                '0%, 100%': { transform: 'scale(1)' },
+                '50%': { transform: 'scale(1.05)' }
+              }
+            }
+          }
+        }
+      }
+    </script>
+    
+    <style>
+      body {
+        font-family: 'Exo 2', sans-serif;
+        background-color: var(--bg);
+        background-image: radial-gradient(circle at 10% 20%, rgba(127, 90, 240, 0.25) 0%, transparent 40%),
+                          radial-gradient(circle at 95% 80%, rgba(60, 100, 240, 0.2) 0%, transparent 50%);
+        color: var(--text);
+        overflow: hidden;
+      }
+      .glow-border {
+        border: 1px solid var(--border);
+        animation: glow 4s ease-in-out infinite;
+      }
+      .glow-text {
+        text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+      }
+      .tab-active {
+        border-bottom: 2px solid var(--primary);
+        color: var(--text);
+        font-weight: 600;
+      }
+      .tab-inactive {
+        color: var(--text-muted);
+        border-bottom: 2px solid transparent;
+      }
+      
+      /* Custom Slider Styles */
+      input[type="range"] {
+        -webkit-appearance: none;
+        width: 100%;
+        height: 4px;
+        background: var(--slider-track);
+        border-radius: 2px;
+        outline: none;
+        opacity: 0.7;
+        transition: opacity .2s;
+      }
+      input[type="range"]:hover {
+        opacity: 1;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        background: var(--slider-thumb);
+        cursor: pointer;
+        border-radius: 50%;
+        border: 2px solid var(--bg);
+        box-shadow: 0 0 5px var(--slider-thumb);
+      }
+      input[type="range"]::-moz-range-thumb {
+        width: 16px;
+        height: 16px;
+        background: var(--slider-thumb);
+        cursor: pointer;
+        border-radius: 50%;
+        border: 2px solid var(--bg);
+        box-shadow: 0 0 5px var(--slider-thumb);
+      }
+      
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: rgba(0,0,0,0.2);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--primary);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--primary-hover);
+      }
+
+      /* Particle effect background */
+      .dots-bg {
+        position: relative;
+        background: linear-gradient(135deg, var(--bg) 0%, var(--surface) 50%, var(--bg) 100%);
+        background-size: 400% 400%;
+        animation: nebula 15s ease infinite;
+      }
+      .dots-bg::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image:
+          radial-gradient(circle, rgba(255,255,255,0.2) 1px, transparent 1px),
+          radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+        background-size: 50px 50px, 150px 150px;
+        background-position: 0 0, 75px 75px;
+        opacity: 0.2;
+        pointer-events: none;
+      }
+
+      /* Visualization Component Styles */
+      .heatmap { 
+        display: grid;
+        grid-template-columns: repeat(20, 1fr);
+        gap: 4px;
+        padding: 8px;
+        filter: blur(0.6px);
+        perspective: 600px;
+        transform: rotateX(10deg);
+      }
+      .heatmap-cell {
+        background: linear-gradient(180deg, #6b21a8, #2563eb);
+        animation: pulse 2s infinite ease-in-out;
+      }
+      @keyframes pulse {
+        0%,100% { transform: scale(1) }
+        50% { transform: scale(1.2) }
+      }
+
+      .flowgraph {
+        position: relative;
+        padding: 8px;
+        width: 100%;
+        height: 100%;
+      }
+      .audit-tooltips {
+        position: absolute;
+        right: 8px;
+        bottom: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .audit-tooltip {
+        background:#111;
+        border:1px solid #333;
+        color:#ccc;
+        padding:4px 6px;
+        border-radius:6px;
+        font-size:11px;
+      }
+
+      /* Search highlight styles */
+      mark.search-highlight {
+        background-color: var(--accent-yellow);
+        color: var(--bg);
+        padding: 0;
+        border-radius: 2px;
+      }
+      mark.current-search-highlight {
+        background-color: var(--accent-orange);
+        outline: 1px solid var(--accent-orange);
+        box-shadow: 0 0 5px var(--accent-orange);
+      }
+    </style>
+</head>
+<body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.27.0",
+    "@anthropic-ai/sdk": "https://aistudiocdn.com/@anthropic-ai/sdk@^0.67.0",
+    "fs": "https://aistudiocdn.com/fs@^0.0.1-security",
+    "path": "https://aistudiocdn.com/path@^0.12.7",
+    "crypto": "https://aistudiocdn.com/crypto@^1.0.1",
+    "p-queue": "https://aistudiocdn.com/p-queue@^9.0.0",
+    "uuid": "https://aistudiocdn.com/uuid@^13.0.0",
+    "fastify-plugin": "https://aistudiocdn.com/fastify-plugin@^5.1.0",
+    "fastify": "https://aistudiocdn.com/fastify@^5.6.1",
+    "@jest/globals": "https://aistudiocdn.com/@jest/globals@^30.2.0",
+    "@testing-library/react": "https://aistudiocdn.com/@testing-library/react@^16.3.0",
+    "@testing-library/jest-dom": "https://aistudiocdn.com/@testing-library/jest-dom@^6.9.1"
+  }
+}
+</script>
+
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>

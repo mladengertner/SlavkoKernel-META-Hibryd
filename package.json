@@ -1,0 +1,30 @@
+{
+  "name": "mvp-simulation-tool",
+  "version": "1.0.0",
+  "description": "A tool for creating compelling investor demonstrations for MVPs",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "http-server -p 3000",
+    "dev": "http-server -p 3000 -c-1",
+    "build": "mkdir -p dist && cp -r public/* dist/ && cp -r src dist/",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "mvp",
+    "simulation",
+    "investor",
+    "demonstration",
+    "prototype"
+  ],
+  "author": "NinjaTech AI",
+  "license": "MIT",
+  "dependencies": {
+    "chart.js": "^4.4.0",
+    "marked": "^9.0.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

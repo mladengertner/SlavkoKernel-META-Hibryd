@@ -1,0 +1,91 @@
+.container {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 8px;
+}
+
+.track {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  background-color: #2A2A2A;
+  border-radius: 3px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.trackFill {
+    position: absolute;
+    height: 100%;
+    background-color: #0070F3;
+    border-radius: 3px;
+    transition: width 0.1s linear;
+}
+
+.markerWrapper {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.marker {
+  width: 8px;
+  height: 8px;
+  background-color: #888888;
+  border-radius: 50%;
+  transition: all 0.2s ease-in-out;
+  position: relative;
+  z-index: 1;
+}
+
+.markerWrapper:hover .marker {
+  transform: scale(1.5);
+  background-color: #E0E0E0;
+}
+
+.markerActive {
+  transform: scale(1.8);
+  background-color: #0070F3;
+  box-shadow: 0 0 8px #0070F3;
+}
+
+.tooltip {
+  position: absolute;
+  bottom: 150%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #1A1A1A;
+  color: #E0E0E0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #2A2A2A;
+  font-size: 12px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+  pointer-events: none;
+  animation: tooltip-fade-in 0.2s ease-out;
+}
+
+@keyframes tooltip-fade-in {
+    from { opacity: 0; transform: translateX(-50%) translateY(5px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.tooltipTime {
+  font-weight: 600;
+}
+
+.tooltipPhase {
+  color: #888888;
+  text-transform: capitalize;
+  font-size: 11px;
+}
